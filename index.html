@@ -104,6 +104,18 @@ iframe{flex:1;width:100%;border:1px solid var(--line);border-radius:20px;backgro
 @keyframes pop{0%{opacity:0;transform:scale(.35) rotate(-140deg)}60%{opacity:1;transform:scale(1.08) rotate(8deg)}100%{opacity:1;transform:none}}
 @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#splash{display:none}#kopLogo{visibility:visible}#kopText{opacity:1}#fx i{animation:none}}
+
+/* ===== Efek ketikan & klik ===== */
+button{position:relative;overflow:hidden}
+.tw::after{content:"";display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-.12em;background:currentColor;opacity:.75;animation:caret .8s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+#splashTxt{min-height:1.5em}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.8),rgba(255,255,255,0) 70%);transform:scale(0);animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.tap{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 16px rgba(52,196,111,.7),inset 0 0 10px rgba(255,255,255,.5);pointer-events:none;z-index:100;animation:tapfx .55s ease-out forwards}
+@keyframes tapfx{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
+input.pulse{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+@media (prefers-reduced-motion:reduce){.ripple,.tap{display:none}}
 </style>
 </head>
 <body>
@@ -307,7 +319,7 @@ function clearLogin(){
 
 // Pilih mata pelajaran sesuai kelas
 function openClass(){
-  $("sTitle").textContent = "Halo, " + student.nama + "!";
+  typeText($("sTitle"), "Halo, " + student.nama + "!", 40);
   $("sInfo").textContent = "Madrasah Diniyah " + curClass.level + " · " + curClass.name;
   $("slist").innerHTML = "";
   curClass.subjects.forEach(function(sj){
@@ -470,15 +482,77 @@ window.addEventListener("pagehide", function(){ violation("menutup atau memuat u
 window.addEventListener("beforeunload", function(e){ if(running && !finished && !submitted){ e.preventDefault(); e.returnValue = ""; } });
 document.addEventListener("contextmenu", function(e){ if(running) e.preventDefault(); });
 
+// ===== Efek ketikan (mesin ketik) =====
+function reducedMotion(){ return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+function typeText(el, text, speed, cb){
+  if(reducedMotion()){ el.textContent = text; if(cb) cb(); return; }
+  el.textContent = "";
+  el.classList.add("tw");
+  var i = 0;
+  (function step(){
+    i++;
+    el.textContent = text.slice(0, i);
+    if(i < text.length) setTimeout(step, speed);
+    else { el.classList.remove("tw"); if(cb) cb(); }
+  })();
+}
+
+// ===== Efek klik: riak pada tombol + cincin di titik sentuh =====
+document.addEventListener("pointerdown", function(e){
+  if(reducedMotion()) return;
+  var ring = document.createElement("span");
+  ring.className = "tap";
+  ring.style.left = e.clientX + "px";
+  ring.style.top = e.clientY + "px";
+  document.body.appendChild(ring);
+  setTimeout(function(){ if(ring.parentNode) ring.parentNode.removeChild(ring); }, 600);
+  var btn = e.target.closest ? e.target.closest("button") : null;
+  if(btn && !btn.disabled){
+    var r = btn.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+    var rp = document.createElement("span");
+    rp.className = "ripple";
+    rp.style.width = rp.style.height = d + "px";
+    rp.style.left = (e.clientX - r.left - d / 2) + "px";
+    rp.style.top = (e.clientY - r.top - d / 2) + "px";
+    btn.appendChild(rp);
+    setTimeout(function(){ if(rp.parentNode) rp.parentNode.removeChild(rp); }, 650);
+  }
+}, true);
+
+// ===== Efek saat mengetik nama =====
+$("nama").addEventListener("input", function(){
+  var el = this;
+  el.classList.add("pulse");
+  clearTimeout(el._t);
+  el._t = setTimeout(function(){ el.classList.remove("pulse"); }, 160);
+});
+
 // ===== Animasi pembuka: logo muncul, lalu terbang ke kop di atas =====
 (function(){
   var sp = $("splash"), big = $("splashLogo"), small = $("kopLogo"), txt = $("kopText");
+  var lines = [].slice.call(document.querySelectorAll("#kopText > div"));
+  var full = lines.map(function(l){ return l.textContent; });
+  var reduced = reducedMotion(), ended = false;
+  if(!reduced) lines.forEach(function(l){ l.textContent = ""; });
+  function typeKop(){
+    if(reduced) return;
+    (function next(i){
+      if(i >= lines.length) return;
+      typeText(lines[i], full[i], i === 2 ? 14 : 28, function(){ next(i + 1); });
+    })(0);
+  }
   function done(){
+    if(ended) return;
+    ended = true;
     small.style.visibility = "visible";
     txt.classList.add("show");
     if(sp.parentNode) sp.parentNode.removeChild(sp);
+    typeKop();
   }
-  if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches){ done(); return; }
+  if(reduced){ done(); return; }
+  var st = $("splashTxt"), stFull = st.textContent;
+  st.textContent = "";
+  setTimeout(function(){ typeText(st, stFull, 90); }, 500);
   setTimeout(function(){
     try{
       window.scrollTo(0, 0);
