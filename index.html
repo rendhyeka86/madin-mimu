@@ -178,7 +178,7 @@ input.pulse{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,va
   <h1 id="rTitle"></h1>
   <p class="sub" id="rWho"></p>
   <ul>
-    <li>Waktu ujian <b id="dur"></b> menit dan terus berjalan, termasuk saat soal diulang.</li>
+    <li>Waktu ujian <b id="dur"></b> menit<span id="durNote"></span> dan terus berjalan, termasuk saat soal diulang.</li>
     <li>Ujian dibuka dalam mode layar penuh.</li>
     <li>Jangan pindah tab, membuka aplikasi lain, atau keluar dari layar penuh.</li>
     <li>Jika keluar, soal <b>langsung diulang dari awal</b> dan jawaban yang belum dikirim hilang.</li>
@@ -223,7 +223,7 @@ input.pulse{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,va
 // Tiap mapel: [nama, kode form, catatan (opsional), jenis halaman (opsional)]
 // Kode form kosong ("") = link belum ada, mapel tampil "Belum tersedia".
 // Lama ujian: DEFAULT_MIN (menit). Ganti angka ini, atau tambahkan menit di data mapel.
-var DEFAULT_MIN = 60;
+var DEFAULT_MIN = 45;
 var F = "https://docs.google.com/forms/d/e/";
 var NAHWU8  = "1FAIpQLSeoo0Im6lWupRFmBv2S8apgGGGWf12P5B-Fa7jH8stY9uw-Mg";
 var NAHWU9  = "1FAIpQLSen9TYHVgpTfLbD3dFyy8yEgtwhldRSk_U2fQIIAHohsPANQg";
@@ -244,22 +244,21 @@ var CLASSES = [
     ["Pego",        "1FAIpQLSew0fw40tRqDqfMc1M6N_4p2XJbNerTWIbSNo_041sytf4gsA"],
     ["Tajwid",      "1FAIpQLSdHzqwAjbplm5K7H4X7ZFRF_LwqNVkaH1nAH8z8UxXh8YoPAA"],
     ["Fasholatan",  FASHOL],
-    ["Tauhid",      ""]
+    ["Tauhid", "1FAIpQLScE4C39ZXug0QixolqiGwGSTiiXHlnQWG4cII21hyZxWAdBlw"]
   ]},
   { level: "Ula", name: "Kelas 3 Ula", subjects: [
     ["Fasholatan",  FASHOL],
-    ["Shorof",      "1FAIpQLSeAEAuGqiiLahJYkt80M0-RbxaKXkp4Cw_g_c2ofPAzr7sEEQ"],
     ["Fiqih",       "1FAIpQLScXYZmjNAyMRPsPs3YR996FACI-1yk5mjXKFiEtRkIN_zdUNg"],
     ["Tarikh",      "1FAIpQLSeaD6ZvkoFHgECEu5I5dHLs5jnR8PF7m-FjKhSxmUenLbOz8g"],
     ["Tajwid",      "1FAIpQLSeDyQ4zupFFh4ugLWh1partGHF3vG9DfpPLT3uyJwIC2tJ6WA"],
     ["Akhlaq",      "1FAIpQLSetaWDqxx9Y-M_Haxa8vC-HHAiUeszW9uZuORchB2zb1wAOgg"],
-    ["Tauhid",      ""],
-    ["Tasrif",  ""]
+    ["Tauhid", "1FAIpQLSfa-VIOOcx7Pj0GPiZ5HEz8n23og_vRrTrOAJ3Jwr9xgRIg9Q"],
+    ["Tasrif", "1FAIpQLSeAEAuGqiiLahJYkt80M0-RbxaKXkp4Cw_g_c2ofPAzr7sEEQ"]
   ]},
   { level: "Wustho", name: "Kelas 1 Wustho", subjects: [
     ["Nahwu",   "1FAIpQLSfjJcmtLaUCWGr0gLvzBeKRgSur9aHKngE1lzpmQms4sKnl0w"],
     ["Shorof",  "1FAIpQLSd0_TVgmdqsM-NqE3TtHHPnTsSbIsl5GpWWdFP8cpmJCxJulg"],
-    ["Akhlaq",  ""],
+    ["Akhlaq", "1FAIpQLScxAhWExYtr3ImxHU96QVcLA5KslTH-5uu-u6BqJpV6Wi7CGg"],
     ["Tarikh",  "1FAIpQLSfV2qJduh06BEuWDiRzvUiaBWIOui3N9So31ke1vQ4U5v9rVA", "", "closedform"],
     ["Fiqih",   "1FAIpQLSdLm7c8xZM8NA9Zn1bUgMEnGVY_VahoDjnZRdabIhv5IlGctA", "", "closedform"],
     ["Tajwid",  "1FAIpQLScbIGmUz4mPjNnUjqufrTBb2lrwN6xGOKZxvkAp7ct_1EVDog"],
@@ -269,17 +268,16 @@ var CLASSES = [
     ["Nahwu",   NAHWU8],
     ["Shorof",  MAQSUD, "Nadzom Maqsud"],
     ["Akhlaq",  "1FAIpQLSfYz8LAzyc-ufwwsKBUx5asfwicJzFoC1TxCG8JcjrsyyJYbw"],
-    ["Tauhid",  ""],
+    ["Tauhid", "1FAIpQLScIAs8wccixPWpW2vc8mPK-zGcgLi44eOBX-Tr3NyNrXPzvcQ"],
     ["Fiqih",   "1FAIpQLSegmusX3mhokQrLHuL_txEzW0MqRmK77AGlqvDUoldTCEqPkw"],
     ["Hadis",   "1FAIpQLSeWX3TuSyOxg2O3jmHlCI721AHlIeZ-mUwoSLp4sIP4KFPZcg"],
-    ["Tarikh",  "1FAIpQLSfGW7xl8oodL6Ve1dZrF1BacFtHsE-dTIurkbVGwF9AMKVXtw"],
-    ["Khulasoh",  ""]
+    ["Tarikh",  "1FAIpQLSfGW7xl8oodL6Ve1dZrF1BacFtHsE-dTIurkbVGwF9AMKVXtw"]
   ]},
   { level: "Wustho", name: "Kelas 3 Wustho", subjects: [
     ["Nahwu",                NAHWU9],
     ["Shorof",               MAQSUD, "Nadzom Maqsud"],
     ["Akhlaq",               "1FAIpQLSelyt-Tw5DHl1YnVFsx8zlrvOqNfLMr_Tj3KwagfYpDeSpTxA"],
-    ["Tauhid",               ""],
+    ["Tauhid", "1FAIpQLSczG5rYu6aZR3ajfchttZreSaPrdFGZTuzFHr4YWIzp1nJJmg"],
     ["Fiqih Taqrib",         "1FAIpQLSdVpCBWslKQAimvql2aRCmRostdsSbYuYbzdmQLr-c9r_Fn7g"],
     ["Fiqih Sulamu Taufiq",  "1FAIpQLSfp9KHaBw8MVBJdOVS-4iZ0hURf5M4KE4jpIWIVK7-IldcaQA"]
   ]},
@@ -288,67 +286,92 @@ var CLASSES = [
     ["Shorof",  MAQSUD, "Nadzom Maqsud"],
     ["Fiqih",   "1FAIpQLScs98eMFCRPSYVL6IcFndndygjvTpLDddGmCzNspjHj1YwiCQ"],
     ["Usul Fiqih", ""],
-    ["Akhlaq",  ""]
+    ["Akhlaq", "1FAIpQLSdSfiq9MEGgTtJrkFClfl1Ag4qzXWZ6L7BQAoP8A57ReQb_dA"]
+  ]},
+  { level: "Ulya", name: "Kelas 2 Ulya", subjects: [
+    ["Alfiyah",       ""],
+    ["Faroid",        ""],
+    ["Syari'atulloh", ""],
+    ["Ushul Fiqih",   ""],
+    ["Fathul Qorib",  ""]
+  ]},
+  { level: "Ulya", name: "Kelas 3 Ulya", subjects: [
+    ["Faroid",        ""],
+    ["Alfiyah",       ""],
+    ["Ushul Fiqih",   ""],
+    ["Syari'atulloh", ""],
+    ["Fathul Qorib",  ""]
   ]}
 ];
 
-// ===== JADWAL UJIAN (waktu WIB) =====
-// tgl: [tahun, bulan, tanggal]. jam: "JJ.MM" = saat ujian mulai dibuka.
+// ===== JADWAL UJIAN (waktu WIB) — sesuai dokumen "Jadwal Ulangan Semester Ganjil 2026/2027" =====
+// tgl: [tahun, bulan, tanggal]. jam = ujian dibuka, selesai = ujian ditutup (jam berakhirnya sesi).
 // Nama mapel harus sama dengan nama di daftar CLASSES di atas.
-var TUTUP_SETELAH_MENIT = 0;    // 0 = terbuka sampai pukul 24.00 WIB hari itu. Isi angka (menit) untuk menutup lebih awal.
-var BUKA_TANPA_JADWAL = false;  // mapel yang tidak ada di jadwal: false = dikunci, true = selalu terbuka
+var TUTUP_SESUAI_JAM_SELESAI = true;   // true = ditutup pada jam selesai sesi; false = tetap terbuka sampai pukul 24.00 WIB
+var BATAS_WAKTU_SESUAI_JADWAL = true;  // true = waktu mengerjakan tidak melewati jam selesai sesi
+var BUKA_TANPA_JADWAL = false;         // mapel yang tidak ada di jadwal: false = dikunci, true = selalu terbuka
 var JADWAL = [
   { nama: "Senin", tgl: [2026, 12, 14], sesi: [
-      { jam: "07.00", mapel: [
+      { jam: "07.00", selesai: "07.45", mapel: [
         ["Kelas 1 Ula", "Akhlaq"],
         ["Kelas 2 Ula", "Fiqih"],
         ["Kelas 3 Ula", "Tasrif"],
         ["Kelas 1 Wustho", "Fiqih"],
         ["Kelas 2 Wustho", "Tauhid"],
         ["Kelas 3 Wustho", "Fiqih Sulamu Taufiq"],
-        ["Kelas 1 Ulya", "Nahwu"]
+        ["Kelas 1 Ulya", "Nahwu"],
+        ["Kelas 2 Ulya", "Alfiyah"],
+        ["Kelas 3 Ulya", "Faroid"]
       ]},
-      { jam: "08.00", mapel: [
+      { jam: "08.00", selesai: "08.45", mapel: [
         ["Kelas 1 Ula", "Pego"],
         ["Kelas 2 Ula", "Tajwid"],
-        ["Kelas 3 Ula", "Shorof"],
+        ["Kelas 3 Ula", "Tajwid"],
         ["Kelas 1 Wustho", "Tajwid"],
         ["Kelas 2 Wustho", "Hadis"],
         ["Kelas 3 Wustho", "Tauhid"],
-        ["Kelas 1 Ulya", "Shorof"]
+        ["Kelas 1 Ulya", "Shorof"],
+        ["Kelas 2 Ulya", "Faroid"],
+        ["Kelas 3 Ulya", "Alfiyah"]
       ]}
   ]},
   { nama: "Selasa", tgl: [2026, 12, 15], sesi: [
-      { jam: "07.00", mapel: [
+      { jam: "07.00", selesai: "07.45", mapel: [
         ["Kelas 1 Ula", "Tajwid"],
         ["Kelas 2 Ula", "Akhlaq"],
         ["Kelas 3 Ula", "Fiqih"],
         ["Kelas 1 Wustho", "Akhlaq"],
         ["Kelas 2 Wustho", "Fiqih"],
         ["Kelas 3 Wustho", "Nahwu"],
-        ["Kelas 1 Ulya", "Fiqih"]
+        ["Kelas 1 Ulya", "Fiqih"],
+        ["Kelas 2 Ulya", "Syari'atulloh"],
+        ["Kelas 3 Ulya", "Ushul Fiqih"]
       ]},
-      { jam: "08.00", mapel: [
+      { jam: "08.00", selesai: "08.45", mapel: [
         ["Kelas 1 Ula", "Tauhid"],
         ["Kelas 2 Ula", "Fasholatan"],
         ["Kelas 3 Ula", "Akhlaq"],
         ["Kelas 1 Wustho", "Pego"],
         ["Kelas 2 Wustho", "Akhlaq"],
         ["Kelas 3 Wustho", "Shorof"],
-        ["Kelas 1 Ulya", "Akhlaq"]
+        ["Kelas 1 Ulya", "Akhlaq"],
+        ["Kelas 2 Ulya", "Ushul Fiqih"],
+        ["Kelas 3 Ulya", "Syari'atulloh"]
       ]}
   ]},
   { nama: "Rabu", tgl: [2026, 12, 16], sesi: [
-      { jam: "07.00", mapel: [
+      { jam: "07.00", selesai: "07.45", mapel: [
         ["Kelas 1 Ula", "Ro'sun Kepala"],
-        ["Kelas 2 Ula", "Akhlaq"],
+        ["Kelas 2 Ula", "Tauhid"],
         ["Kelas 3 Ula", "Fasholatan"],
         ["Kelas 1 Wustho", "Shorof"],
         ["Kelas 2 Wustho", "Nahwu"],
         ["Kelas 3 Wustho", "Akhlaq"],
-        ["Kelas 1 Ulya", "Usul Fiqih"]
+        ["Kelas 1 Ulya", "Usul Fiqih"],
+        ["Kelas 2 Ulya", "Fathul Qorib"],
+        ["Kelas 3 Ulya", "Fathul Qorib"]
       ]},
-      { jam: "08.00", mapel: [
+      { jam: "08.00", selesai: "08.45", mapel: [
         ["Kelas 2 Ula", "Pego"],
         ["Kelas 3 Ula", "Tauhid"],
         ["Kelas 1 Wustho", "Tarikh"],
@@ -357,10 +380,10 @@ var JADWAL = [
       ]}
   ]},
   { nama: "Kamis", tgl: [2026, 12, 17], sesi: [
-      { jam: "07.00", mapel: [
+      { jam: "07.00", selesai: "07.45", mapel: [
         ["Kelas 3 Ula", "Tarikh"],
         ["Kelas 1 Wustho", "Nahwu"],
-        ["Kelas 2 Wustho", "Khulasoh"]
+        ["Kelas 2 Wustho", "Tarikh"]
       ]}
   ]}
 ];
@@ -386,7 +409,6 @@ var PRASOAL = {
   },
   "Kelas 3 Ula": {
     "Fasholatan": "",
-    "Shorof": "",
     "Fiqih": "",
     "Tarikh": "",
     "Tajwid": "",
@@ -544,8 +566,8 @@ function buildSchedule(){
       se.mapel.forEach(function(m){
         if(m[0] !== curClass.name) return;
         var start = slotStart(d.tgl, se.jam);
-        var end = TUTUP_SETELAH_MENIT > 0 ? start + TUTUP_SETELAH_MENIT * 60000 : dayStart(d.tgl) + 86400000;
-        curEntries.push({ day: di, jam: se.jam, mapel: m[1], start: start, end: end });
+        var end = (TUTUP_SESUAI_JAM_SELESAI && se.selesai) ? slotStart(d.tgl, se.selesai) : dayStart(d.tgl) + 86400000;
+        curEntries.push({ day: di, jam: se.jam, selesai: se.selesai, mapel: m[1], start: start, end: end });
         seen[m[1]] = true;
       });
     });
@@ -638,7 +660,7 @@ function renderList(){
       lastJam = e.jam;
       var h = document.createElement("div");
       h.className = "lvl";
-      h.textContent = "Pukul " + e.jam + " WIB";
+      h.textContent = "Pukul " + e.jam + (e.selesai ? " – " + e.selesai : "") + " WIB";
       box.appendChild(h);
     }
     var sj = findSubject(e.mapel), has = !!(sj && sj[1]), st = entryState(e), text, ok = false;
@@ -670,6 +692,7 @@ function chooseUmum(p){
   $("rTitle").textContent = cur.title;
   $("rWho").textContent = student.nama + " · " + student.kelas;
   $("dur").textContent = cur.min;
+  $("durNote").textContent = "";
   show("rules");
   window.scrollTo(0, 0);
 }
@@ -722,6 +745,7 @@ function choose(sj, entry){
   $("rTitle").textContent = cur.title;
   $("rWho").textContent = student.nama + " · " + student.kelas;
   $("dur").textContent = cur.min;
+  $("durNote").textContent = (entry && BATAS_WAKTU_SESUAI_JADWAL && TUTUP_SESUAI_JAM_SELESAI) ? " (berakhir paling lambat pukul " + jamStr(entry.end) + " WIB)" : "";
   show("rules");
   window.scrollTo(0, 0);
 }
@@ -802,7 +826,9 @@ $("go").onclick = function(){
   loadForm();
   running = true;
   sambutan();
-  deadline = Date.now() + cur.min * 60000;
+  var lama = cur.min * 60000;
+  if(cur.entry && BATAS_WAKTU_SESUAI_JADWAL) lama = Math.max(0, Math.min(lama, cur.entry.end - nowMs()));
+  deadline = Date.now() + lama;
   updateTimer();
   tick = setInterval(updateTimer, 500);
 };
