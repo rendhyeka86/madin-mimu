@@ -223,7 +223,7 @@ input.pulse{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,va
 // Tiap mapel: [nama, kode form, catatan (opsional), jenis halaman (opsional)]
 // Kode form kosong ("") = link belum ada, mapel tampil "Belum tersedia".
 // Lama ujian: DEFAULT_MIN (menit). Ganti angka ini, atau tambahkan menit di data mapel.
-var DEFAULT_MIN = 45;
+var DEFAULT_MIN = 60;
 var F = "https://docs.google.com/forms/d/e/";
 var NAHWU8  = "1FAIpQLSeoo0Im6lWupRFmBv2S8apgGGGWf12P5B-Fa7jH8stY9uw-Mg";
 var NAHWU9  = "1FAIpQLSen9TYHVgpTfLbD3dFyy8yEgtwhldRSk_U2fQIIAHohsPANQg";
@@ -307,8 +307,10 @@ var CLASSES = [
 // ===== JADWAL UJIAN (waktu WIB) — sesuai dokumen "Jadwal Ulangan Semester Ganjil 2026/2027" =====
 // tgl: [tahun, bulan, tanggal]. jam = ujian dibuka, selesai = ujian ditutup (jam berakhirnya sesi).
 // Nama mapel harus sama dengan nama di daftar CLASSES di atas.
-var TUTUP_SESUAI_JAM_SELESAI = true;   // true = ditutup pada jam selesai sesi; false = tetap terbuka sampai pukul 24.00 WIB
-var BATAS_WAKTU_SESUAI_JADWAL = true;  // true = waktu mengerjakan tidak melewati jam selesai sesi
+// Soal DIBUKA pada jam yang dijadwalkan, lalu tidak dikunci lagi. Waktu mengerjakan 1 jam (DEFAULT_MIN), dihitung sejak siswa menekan Mulai.
+var TUTUP_SESUAI_JAM_SELESAI = false;  // true = ditutup pada jam selesai sesi
+var TUTUP_SAMPAI_AKHIR_HARI = false;   // true = ditutup pukul 24.00 WIB hari itu (hanya berlaku jika baris di atas false)
+var BATAS_WAKTU_SESUAI_JADWAL = false; // true = waktu mengerjakan dipotong sampai jam selesai sesi
 var BUKA_TANPA_JADWAL = false;         // mapel yang tidak ada di jadwal: false = dikunci, true = selalu terbuka
 var JADWAL = [
   { nama: "Senin", tgl: [2026, 12, 14], sesi: [
@@ -459,7 +461,7 @@ var PRASOAL_UMUM = [
     ket: "Nahwu, Shorof, Fiqih, Hadis Arba'in, Tauhid · 20 pilihan ganda + 5 essay",
     id: "1FAIpQLScamLSvEmQ7HZx8qXc6XHWhxuxnjuVym2K2vD1wIWrk47toxA",
     min: 60,
-    kelas: ["Kelas 1 Wustho", "Kelas 2 Wustho", "Kelas 3 Wustho"] }
+    kelas: ["Kelas 1 Wustho", "Kelas 2 Wustho", "Kelas 3 Wustho", "Kelas 1 Ulya", "Kelas 2 Ulya", "Kelas 3 Ulya"] }
 ];
 
 var $ = function(id){return document.getElementById(id)};
@@ -566,7 +568,8 @@ function buildSchedule(){
       se.mapel.forEach(function(m){
         if(m[0] !== curClass.name) return;
         var start = slotStart(d.tgl, se.jam);
-        var end = (TUTUP_SESUAI_JAM_SELESAI && se.selesai) ? slotStart(d.tgl, se.selesai) : dayStart(d.tgl) + 86400000;
+        var end = (TUTUP_SESUAI_JAM_SELESAI && se.selesai) ? slotStart(d.tgl, se.selesai)
+                : (TUTUP_SAMPAI_AKHIR_HARI ? dayStart(d.tgl) + 86400000 : Infinity);
         curEntries.push({ day: di, jam: se.jam, selesai: se.selesai, mapel: m[1], start: start, end: end });
         seen[m[1]] = true;
       });
